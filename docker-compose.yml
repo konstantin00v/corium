@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: corium-db
+    environment:
+      POSTGRES_DB: corium
+      POSTGRES_USER: corium
+      POSTGRES_PASSWORD: corium
+    ports:
+      - "5432:5432"
+    volumes:
+      - corium-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corium -d corium"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  corium-pgdata:
