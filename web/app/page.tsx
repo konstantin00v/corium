@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ThemeToggle } from "./theme-toggle";
+import { ThemeSelect } from "./theme-select";
 
 const API = "http://localhost:8080";
 
@@ -80,7 +80,7 @@ export default function Home() {
     <main className="mx-auto max-w-4xl p-8">
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Corium — справочник материалов</h1>
-        <ThemeToggle />
+        <ThemeSelect />
       </div>
 
       {error && (

@@ -46,6 +46,28 @@
   --font-body: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* Чисто ретро: монохромный CRT-терминал с фосфорным зелёным */
+[data-theme="retro"] {
+  --background: #020a06;
+  --foreground: #3ae27f;
+  --panel-bg: #020a06;
+  --panel-border: #2fdc74;
+  --field-bg: #010503;
+  --field-border: #1e8f4e;
+  --grid-border: #123f28;
+  --accent: #2fdc74;
+  --accent-hover: #56ea92;
+  --accent-fg: #02130a;
+  --muted: #1e8f4e;
+  --danger: #ff8080;
+  --error-bg: #170404;
+  --error-border: #8a2f2f;
+  --error-fg: #ff9b9b;
+  --radius: 0;
+  --btn-shadow: 3px 3px 0 0 #0d4426;
+  --font-body: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -59,9 +81,24 @@ table tr {
 }
 
 [data-theme="jetbrains"] h1,
-[data-theme="jetbrains"] thead tr {
+[data-theme="jetbrains"] thead tr,
+[data-theme="retro"] h1,
+[data-theme="retro"] thead tr {
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+/* Строки CRT: лёгкие сканлайны поверх всего, клики не ловят */
+[data-theme="retro"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.25) 2px 4px
+  );
 }
 
 .ui-panel {
@@ -75,6 +112,10 @@ table tr {
   border-width: 2px;
   outline: 1px solid var(--panel-border);
   outline-offset: 3px;
+}
+
+[data-theme="retro"] .ui-panel {
+  border-width: 2px;
 }
 
 .ui-field {
@@ -111,7 +152,8 @@ table tr {
   transform: translate(2px, 2px);
 }
 
-[data-theme="jetbrains"] .ui-btn {
+[data-theme="jetbrains"] .ui-btn,
+[data-theme="retro"] .ui-btn {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -139,8 +181,24 @@ table tr {
   color: var(--muted);
 }
 
-[data-theme="jetbrains"] .ui-muted {
+[data-theme="jetbrains"] .ui-muted,
+[data-theme="retro"] .ui-muted {
   color: var(--panel-border);
+}
+
+.ui-select {
+  background: var(--field-bg);
+  color: var(--foreground);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ui-select:focus {
+  outline: 2px solid var(--accent);
 }
 
 .ui-danger {
@@ -151,15 +209,3 @@ table tr {
   text-decoration: underline;
 }
 
-/* Тогл показывает текущую тему; два span вместо React-стейта — без hydration-мисматча */
-.theme-toggle .t-jetbrains {
-  display: none;
-}
-
-[data-theme="jetbrains"] .theme-toggle .t-modern {
-  display: none;
-}
-
-[data-theme="jetbrains"] .theme-toggle .t-jetbrains {
-  display: inline;
-}
