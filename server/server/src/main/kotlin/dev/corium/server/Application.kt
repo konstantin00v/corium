@@ -17,6 +17,7 @@ import kotlinx.serialization.Serializable
 data class HealthResponse(val status: String, val service: String)
 
 fun Application.module() {
+    Db.connect()
     install(ContentNegotiation) { json() }
     install(CORS) {
         anyHost() // прототип локальный; ограничим перед деплоем
@@ -24,6 +25,9 @@ fun Application.module() {
     routing {
         get("/health") {
             call.respond(HealthResponse("ok", "corium-server"))
+        }
+        get("/health/db") {
+            call.respondText(if (Db.ping()) "db ok" else "db fail")
         }
         get("/") {
             call.respondText("Corium server")
