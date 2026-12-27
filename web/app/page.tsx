@@ -87,89 +87,93 @@ export default function Home() {
         <div className="ui-error mb-4">{error}</div>
       )}
 
-      <form onSubmit={addMaterial} className="ui-panel mb-6 grid grid-cols-2 gap-3 p-4 md:grid-cols-5">
-        <input
-          className={field}
-          placeholder="Название *"
-          required
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-        />
-        <input
-          className={field}
-          placeholder="Категория *"
-          required
-          value={form.category}
-          onChange={(e) => setForm({ ...form, category: e.target.value })}
-        />
-        <input
-          className={field}
-          placeholder="Поставщик"
-          value={form.supplier}
-          onChange={(e) => setForm({ ...form, supplier: e.target.value })}
-        />
-        <input
-          className={field}
-          placeholder="Толщина, мм"
-          inputMode="decimal"
-          value={form.thicknessMm}
-          onChange={(e) => setForm({ ...form, thicknessMm: e.target.value })}
-        />
-        <input
-          className={field}
-          placeholder="Цена закупки, ₽ *"
-          required
-          inputMode="decimal"
-          value={form.purchasePrice}
-          onChange={(e) => setForm({ ...form, purchasePrice: e.target.value })}
-        />
-        <button
-          type="submit"
-          disabled={saving}
-          className="ui-btn col-span-2 md:col-span-5 md:w-fit"
-        >
-          {saving ? "Сохранение…" : "Добавить материал"}
-        </button>
-      </form>
+      <section className="mac-win" data-title="Новый материал">
+        <form onSubmit={addMaterial} className="ui-panel mb-6 grid grid-cols-2 gap-3 p-4 md:grid-cols-5">
+          <input
+            className={field}
+            placeholder="Название *"
+            required
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+          />
+          <input
+            className={field}
+            placeholder="Категория *"
+            required
+            value={form.category}
+            onChange={(e) => setForm({ ...form, category: e.target.value })}
+          />
+          <input
+            className={field}
+            placeholder="Поставщик"
+            value={form.supplier}
+            onChange={(e) => setForm({ ...form, supplier: e.target.value })}
+          />
+          <input
+            className={field}
+            placeholder="Толщина, мм"
+            inputMode="decimal"
+            value={form.thicknessMm}
+            onChange={(e) => setForm({ ...form, thicknessMm: e.target.value })}
+          />
+          <input
+            className={field}
+            placeholder="Цена закупки, ₽ *"
+            required
+            inputMode="decimal"
+            value={form.purchasePrice}
+            onChange={(e) => setForm({ ...form, purchasePrice: e.target.value })}
+          />
+          <button
+            type="submit"
+            disabled={saving}
+            className="ui-btn col-span-2 md:col-span-5 md:w-fit"
+          >
+            {saving ? "Сохранение…" : "Добавить материал"}
+          </button>
+        </form>
+      </section>
 
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b ui-muted">
-            <th className="py-2 pr-4">Название</th>
-            <th className="py-2 pr-4">Категория</th>
-            <th className="py-2 pr-4">Толщина</th>
-            <th className="py-2 pr-4">Цена</th>
-            <th className="py-2" />
-          </tr>
-        </thead>
-        <tbody>
-          {materials.map((m) => (
-            <tr key={m.id} className="border-b last:border-0">
-              <td className="py-2 pr-4 font-medium">{m.name}</td>
-              <td className="py-2 pr-4">{m.category}</td>
-              <td className="py-2 pr-4">{m.thicknessMm ? `${m.thicknessMm} мм` : "—"}</td>
-              <td className="py-2 pr-4">
-                {m.purchasePrice} {m.currency} / {m.consumptionUnit}
-              </td>
-              <td className="py-2 text-right">
-                <button
-                  onClick={() => deleteMaterial(m.id)}
-                  className="ui-danger"
-                >
-                  удалить
-                </button>
-              </td>
+      <section className="mac-win" data-title="Справочник материалов">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b ui-muted">
+              <th className="py-2 pr-4">Название</th>
+              <th className="py-2 pr-4">Категория</th>
+              <th className="py-2 pr-4">Толщина</th>
+              <th className="py-2 pr-4">Цена</th>
+              <th className="py-2" />
             </tr>
-          ))}
-          {materials.length === 0 && (
-            <tr>
-              <td colSpan={5} className="py-6 text-center ui-muted">
-                Пока пусто — добавьте первый материал
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {materials.map((m) => (
+              <tr key={m.id} className="border-b last:border-0">
+                <td className="py-2 pr-4 font-medium">{m.name}</td>
+                <td className="py-2 pr-4">{m.category}</td>
+                <td className="py-2 pr-4">{m.thicknessMm ? `${m.thicknessMm} мм` : "—"}</td>
+                <td className="py-2 pr-4">
+                  {m.purchasePrice} {m.currency} / {m.consumptionUnit}
+                </td>
+                <td className="py-2 text-right">
+                  <button
+                    onClick={() => deleteMaterial(m.id)}
+                    className="ui-danger"
+                  >
+                    удалить
+                  </button>
+                </td>
+              </tr>
+            ))}
+            {materials.length === 0 && (
+              <tr>
+                <td colSpan={5} className="py-6 text-center ui-muted">
+                  Пока пусто — добавьте первый материал
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </section>
     </main>
   );
 }

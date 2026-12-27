@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Две темы: modern (по умолчанию) и jetbrains (ретро-терминал).
-   Тогл пишет data-theme в <html>; инлайн-скрипт в layout.tsx ставит тему до первой отрисовки. */
+/* Три темы: modern (тёмная slate, по умолчанию), jetbrains (ретро-терминал)
+   и retro (старый Mac System 6, 1-bit). Селект в шапке пишет data-theme в <html>;
+   инлайн-скрипт в layout.tsx ставит тему до первой отрисовки. */
 :root,
 [data-theme="modern"] {
   /* глубокий сине-серый, не чёрный: фон темнее панелей — появляется глубина */
@@ -46,26 +47,26 @@
   --font-body: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Чисто ретро: монохромный CRT-терминал с фосфорным зелёным */
+/* Старый Mac (System 6): 1-bit — белый фон, чёрный текст, без теней и цвета */
 [data-theme="retro"] {
-  --background: #020a06;
-  --foreground: #3ae27f;
-  --panel-bg: #020a06;
-  --panel-border: #2fdc74;
-  --field-bg: #010503;
-  --field-border: #1e8f4e;
-  --grid-border: #123f28;
-  --accent: #2fdc74;
-  --accent-hover: #56ea92;
-  --accent-fg: #02130a;
-  --muted: #1e8f4e;
-  --danger: #ff8080;
-  --error-bg: #170404;
-  --error-border: #8a2f2f;
-  --error-fg: #ff9b9b;
+  --background: #ffffff;
+  --foreground: #000000;
+  --panel-bg: #ffffff;
+  --panel-border: #000000;
+  --field-bg: #ffffff;
+  --field-border: #000000;
+  --grid-border: #000000;
+  --accent: #ffffff;
+  --accent-hover: #000000;
+  --accent-fg: #000000;
+  --muted: #555555;
+  --danger: #000000;
+  --error-bg: #000000;
+  --error-border: #000000;
+  --error-fg: #ffffff;
   --radius: 0;
-  --btn-shadow: 3px 3px 0 0 #0d4426;
-  --font-body: var(--font-geist-mono), ui-monospace, monospace;
+  --btn-shadow: none;
+  --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
@@ -81,24 +82,9 @@ table tr {
 }
 
 [data-theme="jetbrains"] h1,
-[data-theme="jetbrains"] thead tr,
-[data-theme="retro"] h1,
-[data-theme="retro"] thead tr {
+[data-theme="jetbrains"] thead tr {
   text-transform: uppercase;
   letter-spacing: 0.08em;
-}
-
-/* Строки CRT: лёгкие сканлайны поверх всего, клики не ловят */
-[data-theme="retro"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 2px,
-    rgba(0, 0, 0, 0.25) 2px 4px
-  );
 }
 
 .ui-panel {
@@ -112,10 +98,6 @@ table tr {
   border-width: 2px;
   outline: 1px solid var(--panel-border);
   outline-offset: 3px;
-}
-
-[data-theme="retro"] .ui-panel {
-  border-width: 2px;
 }
 
 .ui-field {
@@ -152,8 +134,7 @@ table tr {
   transform: translate(2px, 2px);
 }
 
-[data-theme="jetbrains"] .ui-btn,
-[data-theme="retro"] .ui-btn {
+[data-theme="jetbrains"] .ui-btn {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -181,8 +162,7 @@ table tr {
   color: var(--muted);
 }
 
-[data-theme="jetbrains"] .ui-muted,
-[data-theme="retro"] .ui-muted {
+[data-theme="jetbrains"] .ui-muted {
   color: var(--panel-border);
 }
 
@@ -201,11 +181,75 @@ table tr {
   outline: 2px solid var(--accent);
 }
 
-.ui-danger {
-  color: var(--danger);
+/* --- Старый Mac: окна System 6 ----------------------------------------
+   В modern/jetbrains обёртка .mac-win невидима (display: contents);
+   в retro она становится окном с полосатым title-баром и заголовком по центру. */
+.mac-win {
+  display: contents;
 }
 
-.ui-danger:hover {
-  text-decoration: underline;
+[data-theme="retro"] .mac-win {
+  display: block;
+  position: relative;
+  background: var(--background);
+  border: 1px solid var(--foreground);
+  margin-bottom: 1.25rem;
 }
 
+[data-theme="retro"] .mac-win::before {
+  content: "";
+  display: block;
+  height: 18px;
+  border-bottom: 1px solid var(--foreground);
+  background: repeating-linear-gradient(to bottom, #000 0 1px, #fff 1px 3px);
+}
+
+[data-theme="retro"] .mac-win::after {
+  content: attr(data-title);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--background);
+  padding: 0 8px;
+  line-height: 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+[data-theme="retro"] .mac-win form {
+  margin-bottom: 0;
+}
+
+/* Кнопки System 6: белый прямоугольник со скруглением и чёрной обводкой,
+   наведение/нажатие инвертирует; дефолтная кнопка — с двойной рамкой */
+[data-theme="retro"] .ui-btn {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--foreground);
+  border-radius: 10px;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+[data-theme="retro"] .ui-btn:hover,
+[data-theme="retro"] .ui-btn:active {
+  background: var(--foreground);
+  color: var(--background);
+  transform: none;
+}
+
+[data-theme="retro"] .ui-btn[type="submit"] {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 3px var(--foreground);
+}
+
+[data-theme="retro"] .ui-select {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+[data-theme="retro"] th {
+  color: var(--foreground);
+  font-weight: 700;
+}
