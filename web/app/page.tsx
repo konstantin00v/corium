@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ThemeToggle } from "./theme-toggle";
 
 const API = "http://localhost:8080";
 
@@ -73,20 +74,20 @@ export default function Home() {
     load();
   }
 
-  const field =
-    "rounded border border-gray-300 px-2 py-1 text-sm focus:border-blue-500 focus:outline-none";
+  const field = "ui-field";
 
   return (
     <main className="mx-auto max-w-4xl p-8">
-      <h1 className="mb-6 text-2xl font-bold">Corium — справочник материалов</h1>
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold">Corium — справочник материалов</h1>
+        <ThemeToggle />
+      </div>
 
       {error && (
-        <div className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
-          {error}
-        </div>
+        <div className="ui-error mb-4">{error}</div>
       )}
 
-      <form onSubmit={addMaterial} className="mb-6 grid grid-cols-2 gap-3 rounded-lg border p-4 md:grid-cols-5">
+      <form onSubmit={addMaterial} className="ui-panel mb-6 grid grid-cols-2 gap-3 p-4 md:grid-cols-5">
         <input
           className={field}
           placeholder="Название *"
@@ -125,7 +126,7 @@ export default function Home() {
         <button
           type="submit"
           disabled={saving}
-          className="col-span-2 rounded bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50 md:col-span-5 md:w-fit"
+          className="ui-btn col-span-2 md:col-span-5 md:w-fit"
         >
           {saving ? "Сохранение…" : "Добавить материал"}
         </button>
@@ -133,7 +134,7 @@ export default function Home() {
 
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b text-gray-500">
+          <tr className="border-b ui-muted">
             <th className="py-2 pr-4">Название</th>
             <th className="py-2 pr-4">Категория</th>
             <th className="py-2 pr-4">Толщина</th>
@@ -153,7 +154,7 @@ export default function Home() {
               <td className="py-2 text-right">
                 <button
                   onClick={() => deleteMaterial(m.id)}
-                  className="text-red-600 hover:underline"
+                  className="ui-danger"
                 >
                   удалить
                 </button>
@@ -162,7 +163,7 @@ export default function Home() {
           ))}
           {materials.length === 0 && (
             <tr>
-              <td colSpan={5} className="py-6 text-center text-gray-400">
+              <td colSpan={5} className="py-6 text-center ui-muted">
                 Пока пусто — добавьте первый материал
               </td>
             </tr>

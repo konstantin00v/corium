@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
-:root {
+/* Две темы: modern (по умолчанию) и jetbrains (ретро-терминал).
+   Тогл пишет data-theme в <html>; инлайн-скрипт в layout.tsx ставит тему до первой отрисовки. */
+:root,
+[data-theme="modern"] {
   --background: #ffffff;
   --foreground: #171717;
+  --panel-bg: #ffffff;
+  --panel-border: #d1d5db;
+  --field-bg: #ffffff;
+  --field-border: #d1d5db;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-fg: #ffffff;
+  --muted: #6b7280;
+  --danger: #dc2626;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+  --error-fg: #b91c1c;
+  --radius: 0.5rem;
+  --btn-shadow: none;
+  --font-body: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="jetbrains"] {
+  --background: #000000;
+  --foreground: #52dcca;
+  --panel-bg: #000000;
+  --panel-border: #00e5cf;
+  --field-bg: #000000;
+  --field-border: #00e5cf;
+  --accent: #ffe14a;
+  --accent-hover: #ffd21f;
+  --accent-fg: #000000;
+  --muted: #1f8a7e;
+  --danger: #ff6b6b;
+  --error-bg: #160404;
+  --error-border: #ff6b6b;
+  --error-fg: #ff9b9b;
+  --radius: 0;
+  --btn-shadow: 4px 4px 0 0 #00e5cf;
+  --font-body: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+[data-theme="jetbrains"] h1,
+[data-theme="jetbrains"] thead tr {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ui-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+}
+
+/* Двойная teal-рамка как в ретро-диалогах JetBrains */
+[data-theme="jetbrains"] .ui-panel {
+  border-width: 2px;
+  outline: 1px solid var(--panel-border);
+  outline-offset: 3px;
+}
+
+.ui-field {
+  background: var(--field-bg);
+  color: var(--foreground);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+}
+
+.ui-field:focus {
+  outline: 2px solid var(--accent);
+}
+
+.ui-btn {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--btn-shadow);
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-btn:hover {
+  background: var(--accent-hover);
+}
+
+.ui-btn:active {
+  transform: translate(2px, 2px);
+}
+
+[data-theme="jetbrains"] .ui-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="jetbrains"] .ui-btn:active {
+  box-shadow: 2px 2px 0 0 #00e5cf;
+}
+
+.ui-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+.ui-error {
+  background: var(--error-bg);
+  color: var(--error-fg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.ui-muted {
+  color: var(--muted);
+}
+
+[data-theme="jetbrains"] .ui-muted {
+  color: var(--panel-border);
+}
+
+.ui-danger {
+  color: var(--danger);
+}
+
+.ui-danger:hover {
+  text-decoration: underline;
+}
+
+/* Тогл показывает текущую тему; два span вместо React-стейта — без hydration-мисматча */
+.theme-toggle .t-jetbrains {
+  display: none;
+}
+
+[data-theme="jetbrains"] .theme-toggle .t-modern {
+  display: none;
+}
+
+[data-theme="jetbrains"] .theme-toggle .t-jetbrains {
+  display: inline;
 }
