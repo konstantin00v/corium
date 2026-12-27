@@ -5,11 +5,11 @@ plugins {
 }
 
 application {
-    mainClass = "dev.corium.server.ApplicationKt"
+    mainClass = "dev.corium.server.web.ApplicationKt"
 }
 
 dependencies {
-    implementation(project(":core"))
+    implementation(project(":domain"))
     implementation("io.ktor:ktor-server-core-jvm")
     implementation("io.ktor:ktor-server-netty-jvm")
     implementation("io.ktor:ktor-server-content-negotiation-jvm")

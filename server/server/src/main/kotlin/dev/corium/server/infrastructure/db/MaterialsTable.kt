@@ -1,10 +1,15 @@
-package dev.corium.server
+package dev.corium.server.infrastructure.db
 
 import org.jetbrains.exposed.v1.core.Table
 
-// ТЗ 2.5. Поле workspace появится, когда добавим мультитенантность.
-// shortcut: один workspace на инсталляцию, мультитенантность — когда пойдут платные клиенты.
-object Materials : Table("materials") {
+/**
+ * Exposed-таблица материалов. Технические детали хранения — только здесь,
+ * домен о ней ничего не знает.
+ *
+ * ТЗ 2.5. Поле workspace появится с мультитенантностью.
+ * shortcut: один workspace на инсталляцию, мультитенантность — когда пойдут платные клиенты.
+ */
+object MaterialsTable : Table("materials") {
     val id = integer("id").autoIncrement()
     val name = varchar("name", 200)
     val category = varchar("category", 100)

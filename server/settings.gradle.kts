@@ -1,4 +1,4 @@
 rootProject.name = "corium"
 
-include(":core")
+include(":domain")
 include(":server")

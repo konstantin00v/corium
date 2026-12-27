@@ -1,4 +1,4 @@
-package dev.corium.core
+package dev.corium.domain.calc
 
 import java.math.BigDecimal
 import kotlin.test.Test
