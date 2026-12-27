@@ -1,0 +1,12 @@
+# Конфигурация Corium server. Все переменные и подключения — только здесь.
+# Значения можно переопределять из окружения синтаксисом $ENV_VAR или ${ENV_VAR:default}.
+ktor:
+  deployment:
+    port: 8080
+    host: 0.0.0.0
+
+corium:
+  db:
+    url: jdbc:postgresql://localhost:5432/corium
+    user: corium
+    password: corium
