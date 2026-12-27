@@ -201,7 +201,7 @@ table tr {
   display: block;
   height: 18px;
   border-bottom: 1px solid var(--foreground);
-  background: repeating-linear-gradient(to bottom, #000 0 1px, #fff 1px 3px);
+  background: var(--background);
 }
 
 [data-theme="retro"] .mac-win::after {
@@ -233,7 +233,12 @@ table tr {
   letter-spacing: 0;
 }
 
-[data-theme="retro"] .ui-btn:hover,
+/* Hover — лёгкий намёк, нажатие — полная инверсия: pressed не сливается с hover */
+[data-theme="retro"] .ui-btn:hover {
+  background: #dddddd;
+  color: var(--foreground);
+}
+
 [data-theme="retro"] .ui-btn:active {
   background: var(--foreground);
   color: var(--background);
